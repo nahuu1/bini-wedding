@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bini & Nadia are Getting Married!</title>
+    
+    <!-- Google Fonts for elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- General Styling & Variables --- */
+        :root {
+            --gold-color: #D4AF37;
+            --cream-color: #F5F5DC;
+            --dark-text: #333;
+            --background-color: #FFFAF0; /* Floral White */
+            --header-bg: #fff;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--background-color);
+            color: var(--dark-text);
+            line-height: 1.7;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* --- Animated Background Elements --- */
+        .animated-graphics {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            background-color: rgba(212, 175, 55, 0.5);
+            border-radius: 50%;
+            opacity: 0;
+            animation: fall 15s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* --- Header Section --- */
+        .main-header {
+            background-color: var(--header-bg);
+            padding: 60px 5%;
+            text-align: center;
+            border-bottom: 4px solid var(--gold-color);
+            position: relative;
+            overflow: hidden;
+            background-image: url('images/AAN_4316 (Medium).JPG');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Add overlay to ensure text readability */
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header-content h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4rem); /* Responsive font size */
+            color: var(--dark-text);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .header-content .spade-icon {
+            color: var(--gold-color);
+            font-size: 0.8em;
+            margin: 0 10px;
+            display: inline-block;
+            transform: translateY(-5px);
+        }
+        
+        .header-content p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            margin-top: 5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Hero Section with Background --- */
+        .hero {
+            padding: 80px 20px;
+            position: relative;
+            background-image: url('images/AAN_4314 (Medium).JPG');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-style: italic;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            color: white;
+        }
+        
+        /* --- Countdown Timer --- */
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .time-unit {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--gold-color);
+            padding: 15px;
+            border-radius: 10px;
+            width: 90px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .time-unit span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+        
+        .time-unit p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+        
+        /* --- Creative Separator --- */
+        .spade-separator {
+            border: 0;
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .spade-separator::before {
+            content: '♠';
+            font-size: 2rem;
+            color: var(--gold-color);
+        }
+
+        /* --- Event Details with Image --- */
+        .event-details {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--gold-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-image-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin: -40px -40px 30px -40px;
+            overflow: hidden;
+        }
+
+        .event-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.1);
+            transition: transform 0.5s ease;
+        }
+
+        .event-details:hover .event-image {
+            transform: scale(1);
+        }
+
+        .event-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+        }
+
+        .event-details h3 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        
+        .detail-item {
+            margin-bottom: 20px;
+        }
+
+        .detail-item .icon {
+            font-size: 2rem;
+            color: var(--gold-color);
+            margin-bottom: 10px;
+        }
+
+        .detail-item h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* --- Marquee Image Gallery --- */
+        .gallery-section h3 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+        }
+
+        .marquee {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 40s linear infinite;
+        }
+
+        .marquee:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        .marquee-content img {
+            height: 200px;
+            width: auto;
+            margin: 0 10px;
+            border-radius: 10px;
+            border: 3px solid var(--cream-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .marquee-content img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- Image Modal (Lightbox) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            display: block;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        .close-modal, .prev-modal, .next-modal {
+            position: absolute;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover, .prev-modal:hover, .next-modal:hover {
+            color: var(--gold-color);
+        }
+
+        .close-modal {
+            top: 20px;
+            right: 35px;
+        }
+
+        .prev-modal, .next-modal {
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 16px;
+        }
+
+        .prev-modal { left: 20px; }
+        .next-modal { right: 20px; }
+
+        /* --- Footer --- */
+        .footer {
+            padding: 40px 20px;
+            margin-top: 40px;
+            background: var(--dark-text);
+            color: var(--cream-color);
+        }
+        
+        .footer p {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 1.5rem;
+        }
+        
+        .footer .spade-icon {
+             color: var(--gold-color);
+        }
+
+        /* --- Responsive Design Updates --- */
+        @media (max-width: 768px) {
+            .main-header {
+                min-height: 50vh;
+                padding: 40px 5%;
+            }
+
+            .hero {
+                background-attachment: scroll;
+                padding: 60px 20px;
+            }
+
+            .event-image-container {
+                height: 200px;
+            }
+
+            .event-details {
+                padding: 20px;
+                margin: 0 15px;
+            }
+
+            #countdown {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .time-unit {
+                width: calc(50% - 10px);
+                padding: 10px;
+            }
+
+            .time-unit span {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-header {
+                min-height: 40vh;
+                padding: 30px 5%;
+            }
+
+            .header-content h1 {
+                font-size: 2rem;
+            }
+
+            .event-image-container {
+                height: 150px;
+                margin: -20px -20px 20px -20px;
+            }
+
+            .event-details {
+                padding: 20px;
+            }
+
+            .marquee-content img {
+                height: 150px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Animated background -->
+    <div class="animated-graphics" id="animated-graphics"></div>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="header-content">
+            <p>We're joyfully celebrating the union of</p>
+            <h1>Bini <span class="spade-icon">&spades;</span> Nadia</h1>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero container">
+            <h2>We're  Married!</h2>
+            <p>Thank you for coming. We are so excited to celebrate our special day with our beloved family and friends.</p>
+            
+            <!-- Countdown Timer -->
+          
+        </section>
+
+        <hr class="spade-separator">
+        
+        <!-- Event Details Section -->
+        <section class="container">
+            <div class="event-details">
+                <div class="event-image-container">
+                    <img src="images/AAN_4318 (Medium).JPG" alt="Wedding Day" class="event-image">
+                    <div class="event-image-overlay"></div>
+                </div>
+                <h3>Wedding Day</h3>
+                <div class="detail-item">
+                    <div class="icon">📅 <h4>Date</h4></div>
+                   
+                    <p>Tuesday, June 10, 2025</p>
+                </div>
+                <div class="detail-item">
+                    <div class="icon">📍  <h4>Venue</h4></div>
+                  
+                    <p>2000 Habesha Cultural Restaurant</p>
+                    <p>Addis Ababa, Ethiopia</p>
+                </div>
+            </div>
+        </section>
+<!-- Image Gallery Section -->
+        <section class="gallery-section">
+            <div class="container">
+              <h3><strong>Our Moments</strong></h3>
+            </div>
+            <div class="marquee" id="marquee">
+                <div class="marquee-content" id="marquee-content">
+                    <!-- Images will be dynamically added here by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Bini <span class="spade-icon">&spades;</span> Nadia</p>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <a class="prev-modal">&#10094;</a>
+        <a class="next-modal">&#10095;</a>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Animated Background Petals ---
+            const graphicsContainer = document.getElementById('animated-graphics');
+            const petalCount = 30; // Number of falling petals
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.width = `${Math.random() * 10 + 5}px`;
+                petal.style.height = petal.style.width;
+                petal.style.animationDelay = `${Math.random() * 15}s`;
+                petal.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                graphicsContainer.appendChild(petal);
+            }
+
+            // --- Countdown Timer Logic ---
+            const countdownDate = new Date("June 10, 2025 00:00:00").getTime();
+
+            const timer = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countdownDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                // Add leading zeros
+                document.getElementById("days").innerText = days.toString().padStart(2, '0');
+                document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+                if (distance < 0) {
+                    clearInterval(timer);
+                    document.getElementById("countdown").innerHTML = "<h2>Happily Married!</h2>";
+                }
+            }, 1000);
+
+            // --- Marquee Gallery Logic ---
+            const marqueeContent = document.getElementById('marquee-content');
+            const images = [
+                'images/AAN_4319 (Medium).JPG',
+                'images/AAN_4318 (Medium).JPG',
+                'images/AAN_4316 (Medium).JPG',
+                'images/AAN_4314 (Medium).JPG',
+                'images/AAN_4312 (Medium).JPG',
+                'images/AAN_4309 (Medium).JPG',
+                'images/AAN_4307 (Medium).JPG',
+                'images/AAN_4301 (Medium).JPG',
+                'images/AAN_4298 (Medium).JPG',
+                'images/AAN_4297 (Medium).JPG',
+                'images/AAN_4293 (Medium).JPG',
+                'images/AAN_4292 (Medium).JPG',
+                'images/AAN_4291 (Medium).JPG',
+                'images/AAN_4290 (Medium).JPG',
+                'images/AAN_4288 (Medium).JPG',
+                'images/AAN_4285 (Medium).JPG',
+                'images/AAN_4286 (Medium).JPG',
+                'images/AAN_4283 (Medium).JPG',
+                'images/AAN_4282 (Medium).JPG',
+                'images/AAN_4281 (Medium).JPG',
+                'images/AAN_4279 (Medium).JPG',
+                'images/AAN_4277 (Medium).JPG',
+                'images/AAN_4276 (Medium).JPG',
+                'images/AAN_4275 (Medium).JPG',
+                'images/AAN_4274 (Medium).JPG',
+                'images/AAN_4273 (Medium).JPG',
+                'images/AAN_4278 (Medium).JPG'
+            ];
+            const totalImages = images.length;
+
+            // Function to populate the marquee with images
+            const populateMarquee = (imageArray) => {
+                 imageArray.forEach((src, index) => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = `Gallery image ${index + 1}`;
+                    img.dataset.index = index;
+                    // Placeholder fallback
+                    img.onerror = function() {
+                        this.onerror = null;
+                        this.src = `https://placehold.co/400x400/F5F5DC/333333?text=Bini+%26+Nadia+${index+1}`;
+                    };
+                    marqueeContent.appendChild(img);
+                });
+            }
+            
+            // Create two sets of images for a seamless loop
+            populateMarquee(images);
+            populateMarquee(images);
+            
+            // --- Modal Lightbox Logic ---
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeModal = document.querySelector('.close-modal');
+            const prevModal = document.querySelector('.prev-modal');
+            const nextModal = document.querySelector('.next-modal');
+            const galleryImages = marqueeContent.querySelectorAll('img');
+
+            let currentIndex;
+
+            function showImage(index) {
+                // Modulo operator to handle wrapping around from the duplicate set in marquee
+                const actualIndex = index % totalImages;
+                currentIndex = parseInt(actualIndex);
+                // We use the original `images` array for the source to avoid path issues
+                modalImg.src = images[currentIndex];
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+
+            galleryImages.forEach(img => {
+                img.addEventListener('click', () => {
+                    showImage(parseInt(img.dataset.index));
+                });
+            });
+
+            function hideModal() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            function showNext() {
+                const nextIndex = (currentIndex + 1) % totalImages;
+                showImage(nextIndex);
+            }
+            
+            function showPrev() {
+                const prevIndex = (currentIndex - 1 + totalImages) % totalImages;
+                showImage(prevIndex);
+            }
+            
+            closeModal.addEventListener('click', hideModal);
+            nextModal.addEventListener('click', showNext);
+            prevModal.addEventListener('click', showPrev);
+
+            // Close modal by clicking outside the image
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    hideModal();
+                }
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if(modal.style.display === 'flex') {
+                    if (e.key === 'ArrowRight') {
+                        showNext();
+                    } else if (e.key === 'ArrowLeft') {
+                        showPrev();
+                    } else if (e.key === 'Escape') {
+                        hideModal();
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

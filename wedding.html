@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bini & Nadia - Ethiopian Wedding</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --green: #078930;
+            --red: #C41E3A;
+            --yellow: #F7D002;
+            --cream: #F8F4E6;
+            --dark: #2A2118;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Ethiopian pattern background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle, transparent 20%, var(--cream) 20%),
+                radial-gradient(circle, transparent 20%, var(--cream) 20%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        /* Header styling */
+        header {
+            background: linear-gradient(to right, var(--green) 0%, var(--yellow) 50%, var(--red) 100%);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+        
+        .logo-symbol {
+            background: white;
+            color: var(--green);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('images/AAN_4314 (Medium).JPG') center/cover no-repeat;
+            position: relative;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            width: 100%;
+            min-height: 100vh;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+            z-index: 10;
+            width: 100%;
+        }
+        
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .date-location {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Countdown section */
+        .countdown {
+            background-color: var(--gold);
+            padding: 50px 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .countdown h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 120px;
+        }
+        
+        .countdown-box span:first-child {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        /* Gallery section */
+        .gallery {
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: "♠";
+            color: var(--gold);
+            font-size: 2rem;
+            position: absolute;
+            right: -40px;
+            top: 0;
+        }
+        
+        .section-title::before {
+            content: "♠";
+            color: var(--gold);
+            font-size: 2rem;
+            position: absolute;
+            left: -40px;
+            top: 0;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .marquee-container {
+            overflow: hidden;
+            position: relative;
+            height: 250px;
+            margin: 50px 0;
+        }
+        
+        .marquee {
+            display: flex;
+            position: absolute;
+            animation: marquee 30s linear infinite;
+            will-change: transform;
+        }
+        
+        .marquee:hover {
+            animation-play-state: paused;
+        }
+        
+        .gallery-item {
+            width: 200px;
+            height: 200px;
+            margin: 0 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            will-change: transform;
+            loading: "lazy";
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-btn {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+        
+        .gallery-btn:hover {
+            background: var(--green);
+            transform: translateY(-3px);
+        }
+        
+        /* Event details */
+        .event-details {
+            background: linear-gradient(to bottom, var(--cream) 0%, #f0e9d5 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .details-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+        
+        .detail-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 280px;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .detail-card::before {
+            content: "♠";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 8rem;
+            color: rgba(212, 175, 55, 0.1);
+            z-index: 0;
+        }
+        
+        .detail-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .detail-card p {
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .detail-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 20px 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Gallery modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .close-btn {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2001;
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-btn:hover {
+            color: var(--gold);
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .prev-btn, .next-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.5);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 2001;
+        }
+        
+        .prev-btn:hover, .next-btn:hover {
+            background: var(--gold);
+        }
+        
+        .prev-btn {
+            left: 20px;
+        }
+        
+        .next-btn {
+            right: 20px;
+        }
+        
+        /* Animations */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Floating elements */
+        .floating {
+            position: absolute;
+            z-index: 1;
+            animation: floating 8s infinite ease-in-out;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .heart {
+            color: var(--red);
+            font-size: 1.5rem;
+        }
+        
+        .star {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 992px) {
+            .hero {
+                background-attachment: scroll;
+                background-position: center center;
+                background-size: cover;
+                height: 100vh;
+                min-height: 100vh;
+            }
+            
+            .hero h1 {
+                font-size: 4.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+                padding: 0 20px;
+            }
+            
+            .date-location {
+                margin: 20px;
+                width: calc(100% - 40px);
+            }
+            
+            .countdown-container {
+                flex-wrap: wrap;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                background-position: center center;
+                background-size: cover;
+                height: 100vh;
+                min-height: 100vh;
+                padding: 0;
+            }
+            
+            .hero-content {
+                padding: 20px;
+                margin-top: 60px;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+                margin-bottom: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                margin-bottom: 30px;
+            }
+            
+            .date-location {
+                padding: 15px;
+                margin: 15px;
+            }
+            
+            .date-location p {
+                font-size: 1rem;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--green);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 15px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .section-title::before,
+            .section-title::after {
+                display: none;
+            }
+            
+            .close-btn {
+                top: 10px;
+                right: 10px;
+                font-size: 2rem;
+                width: 40px;
+                height: 40px;
+            }
+            
+            .prev-btn, .next-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+            }
+            
+            .prev-btn {
+                left: 10px;
+            }
+            
+            .next-btn {
+                right: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                background-position: center center;
+                background-size: cover;
+                height: 100vh;
+                min-height: 100vh;
+                padding: 0;
+            }
+            
+            .hero-content {
+                padding: 15px;
+                margin-top: 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .date-location {
+                padding: 12px;
+                margin: 12px;
+            }
+            
+            .date-location p {
+                font-size: 0.9rem;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.4rem;
+            }
+            
+            .logo-text p {
+                font-size: 0.7rem;
+            }
+            
+            .countdown-box {
+                min-width: 80px;
+                padding: 15px 10px;
+            }
+            
+            .countdown-box span:first-child {
+                font-size: 2rem;
+            }
+            
+            .gallery-item {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated floating elements -->
+    <div class="floating" style="top: 10%; left: 5%;"><i class="fas fa-heart heart"></i></div>
+    <div class="floating" style="top: 15%; right: 7%;"><i class="fas fa-star star"></i></div>
+    <div class="floating" style="top: 40%; left: 8%;"><i class="fas fa-heart heart"></i></div>
+    <div class="floating" style="bottom: 20%; right: 6%;"><i class="fas fa-star star"></i></div>
+    <div class="floating" style="bottom: 15%; left: 10%;"><i class="fas fa-heart heart"></i></div>
+    <div class="floating" style="top: 25%; right: 15%;"><i class="fas fa-star star"></i></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-symbol">♠</div>
+                <div class="logo-text">
+                    <h1>BINI & NADIA</h1>
+                    <p>ETIOPIAN WEDDING</p>
+                </div>
+            </div>
+            
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#event">Event Details</a></li>
+                    <li><a href="#rsvp">RSVP</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Bini & Nadia</h1>
+            <h2>Are Getting Married</h2>
+            <p>Join us in celebrating our love and union</p>
+            
+            <div class="date-location">
+                <p><i class="fas fa-calendar-alt"></i> June 10, 2025 at 2:00 PM</p>
+                <p><i class="fas fa-map-marker-alt"></i> 2000 Habesha Cultural Restaurant</p>
+            </div>
+        </div>
+    </section>
+    
+   
+    
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">Our Gallery</h2>
+        <p class="section-subtitle">Moments of our wedding day</p>
+        
+        <div class="marquee-container">
+            <div class="marquee">
+                <!-- First set of images -->
+                <div class="gallery-item" data-index="1">
+                    <img src="images/AAN_4314 (Medium).JPG" alt="Gallery Image 1">
+                </div>
+                <div class="gallery-item" data-index="2">
+                    <img src="images/AAN_4316 (Medium).JPG" alt="Gallery Image 2">
+                </div>
+                <div class="gallery-item" data-index="3">
+                    <img src="images/AAN_4318 (Medium).JPG" alt="Gallery Image 3">
+                </div>
+                <div class="gallery-item" data-index="4">
+                    <img src="images/AAN_4319 (Medium).JPG" alt="Gallery Image 4">
+                </div>
+                <div class="gallery-item" data-index="5">
+                    <img src="images/AAN_4309 (Medium).JPG" alt="Gallery Image 5">
+                </div>
+                <div class="gallery-item" data-index="6">
+                    <img src="images/AAN_4307 (Medium).JPG" alt="Gallery Image 6">
+                </div>
+                <div class="gallery-item" data-index="7">
+                    <img src="images/AAN_4301 (Medium).JPG" alt="Gallery Image 7">
+                </div>
+                <div class="gallery-item" data-index="8">
+                    <img src="images/AAN_4298 (Medium).JPG" alt="Gallery Image 8">
+                </div>
+                <div class="gallery-item" data-index="9">
+                    <img src="images/AAN_4297 (Medium).JPG" alt="Gallery Image 9">
+                </div>
+                
+                <!-- Second set of images (duplicate for continuous scrolling) -->
+                <div class="gallery-item" data-index="1">
+                    <img src="images/AAN_4314 (Medium).JPG" alt="Gallery Image 1">
+                </div>
+                <div class="gallery-item" data-index="2">
+                    <img src="images/AAN_4316 (Medium).JPG" alt="Gallery Image 2">
+                </div>
+                <div class="gallery-item" data-index="3">
+                    <img src="images/AAN_4318 (Medium).JPG" alt="Gallery Image 3">
+                </div>
+                <div class="gallery-item" data-index="4">
+                    <img src="images/AAN_4319 (Medium).JPG" alt="Gallery Image 4">
+                </div>
+                <div class="gallery-item" data-index="5">
+                    <img src="images/AAN_4309 (Medium).JPG" alt="Gallery Image 5">
+                </div>
+                <div class="gallery-item" data-index="6">
+                    <img src="images/AAN_4307 (Medium).JPG" alt="Gallery Image 6">
+                </div>
+                <div class="gallery-item" data-index="7">
+                    <img src="images/AAN_4301 (Medium).JPG" alt="Gallery Image 7">
+                </div>
+                <div class="gallery-item" data-index="8">
+                    <img src="images/AAN_4298 (Medium).JPG" alt="Gallery Image 8">
+                </div>
+                <div class="gallery-item" data-index="9">
+                    <img src="images/AAN_4297 (Medium).JPG" alt="Gallery Image 9">
+                </div>
+            </div>
+        </div>
+        
+        <button class="gallery-btn" id="view-gallery">View Full Gallery</button>
+    </section>
+    
+    <!-- Event Details -->
+    <section class="event-details" id="event">
+        <h2 class="section-title">Event Details</h2>
+        <p class="section-subtitle">Join us for our special day</p>
+        
+        <div class="details-container">
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-church"></i>
+                </div>
+                <h3>Ceremony</h3>
+                <p>3:00 PM - 4:30 PM</p>
+                <p>St. Mary's Ethiopian Orthodox Church</p>
+                <p>123 Addis Ababa Street, Addis Ababa</p>
+            </div>
+            
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-glass-cheers"></i>
+                </div>
+                <h3>Reception</h3>
+                <p>5:00 PM - Late</p>
+                <p>2000 Habesha Cultural Restaurant</p>
+                <p>456 Bole Road, Addis Ababa</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Bini & Nadia</h3>
+                <p>Thank you for coming!</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone"></i> Bini: +251 91 123 4567</p>
+                <p><i class="fas fa-phone"></i> Nadia: +251 92 765 4321</p>
+                <p><i class="fas fa-envelope"></i> wedding@bininadia.com</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 Bini & Nadia's Wedding. All rights reserved. Designed with ♥ by Tech Space ET</p>
+        </div>
+    </footer>
+    
+    <!-- Gallery Modal -->
+    <div class="modal" id="gallery-modal">
+        <span class="close-btn" id="close-modal">&times;</span>
+        <div class="prev-btn" id="prev-btn"><i class="fas fa-chevron-left"></i></div>
+        <div class="next-btn" id="next-btn"><i class="fas fa-chevron-right"></i></div>
+        <div class="modal-content">
+            <img class="modal-img" id="modal-img" src="" alt="Gallery Image">
+        </div>
+    </div>
+    
+    <script>
+        // Mobile menu toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('show');
+        });
+        
+       
+            
+           
+      
+        // Gallery functionality
+        const gallery = document.querySelector('.marquee');
+        const galleryModal = document.getElementById('gallery-modal');
+        const modalImg = document.getElementById('modal-img');
+        const closeModal = document.getElementById('close-modal');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const viewGalleryBtn = document.getElementById('view-gallery');
+        
+        // Set up gallery items event listeners
+        let currentIndex = 0;
+        
+        // Function to set up gallery item click handlers
+        function setupGalleryItems() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => {
+                // Remove any existing click listeners to prevent duplicates
+                item.removeEventListener('click', handleGalleryItemClick);
+                // Add new click listener
+                item.addEventListener('click', handleGalleryItemClick);
+            });
+        }
+        
+        // Handle gallery item click
+        function handleGalleryItemClick() {
+            currentIndex = parseInt(this.dataset.index);
+            openGallery(currentIndex);
+        }
+        
+       
+        // View gallery button
+        viewGalleryBtn.addEventListener('click', function() {
+            openGallery(1);
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 70,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                document.getElementById('nav-menu').classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>

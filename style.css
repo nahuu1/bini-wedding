@@ -1,0 +1,351 @@
+:root {
+    --primary-font: 'Cormorant Garamond', serif;
+    --secondary-font: 'Montserrat', sans-serif;
+    --gold-color: #BFA181;
+    --dark-color: #3a2d21;
+    --light-color: #fdfaf6;
+    --background-color: #FFFFFF;
+}
+
+/* --- General Styles --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--secondary-font);
+    background-color: var(--background-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2 {
+    font-family: var(--primary-font);
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(3rem, 10vw, 6rem);
+    color: var(--light-color);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--dark-color);
+}
+
+p {
+    font-weight: 300;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('./images/AAN_4318%20(Medium).JPG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    position: relative;
+}
+
+.hero-content {
+    animation: fadeIn 2s ease-in-out;
+}
+
+.logo {
+    width: 100px;
+    margin: 0 auto 1.5rem;
+}
+
+.subtitle {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: var(--gold-color);
+    letter-spacing: 4px;
+    margin: -1rem 0 2rem;
+    text-transform: uppercase;
+}
+
+.date-venue {
+    color: var(--light-color);
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.separator {
+    width: 1px;
+    height: 25px;
+    background-color: var(--gold-color);
+    display: block;
+}
+
+/* --- Gallery Section --- */
+.gallery-section {
+    padding: 4rem 0;
+    background-color: var(--light-color);
+}
+
+.marquee-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee {
+    width: fit-content;
+}
+
+.marquee-content {
+    display: flex;
+    gap: 1.5rem;
+    animation: marquee 30s linear infinite;
+}
+
+.marquee-content:hover {
+    animation-play-state: paused;
+}
+
+.gallery-img {
+    height: 250px;
+    width: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* --- Lightbox --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-content-wrapper {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+}
+
+.lightbox-content {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: zoomIn 0.5s ease;
+}
+
+.lightbox-close, .lightbox-prev, .lightbox-next {
+    position: absolute;
+    color: var(--gold-color);
+    font-size: 2.5rem;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    user-select: none;
+    text-shadow: 0 0 10px black;
+}
+
+.lightbox-close {
+    top: 15px;
+    right: 35px;
+    font-size: 3rem;
+}
+
+.lightbox-prev, .lightbox-next {
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 1rem;
+}
+
+.lightbox-prev {
+    left: 10px;
+}
+
+.lightbox-next {
+    right: 10px;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    color: var(--light-color);
+}
+
+/* --- Petal Animation --- */
+#petal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    top: -50px;
+    background-image: url('petal.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 25px;
+    height: 25px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before,
+footer::after {
+    content: '❤';
+    color: var(--gold-color);
+    font-size: 1.5rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+footer::before {
+    left: 20%;
+}
+
+footer::after {
+    right: 20%;
+}
+
+footer p {
+    font-family: var(--primary-font);
+    font-size: 1.2rem;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes heartBeat {
+    0% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.2); }
+    100% { transform: translateY(-50%) scale(1); }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        background-size: 100% 100%;
+        background-position: center center;
+        min-height: 100vh;
+        width: 100%;
+        overflow-x: hidden;
+        padding: 1rem;
+    }
+    
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .logo {
+        width: 80px;
+    }
+    .date-venue {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .separator {
+        display: none;
+    }
+    .gallery-img {
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .lightbox-prev, .lightbox-next {
+        padding: 0.5rem;
+        font-size: 2rem;
+    }
+    footer::before {
+        left: 10%;
+    }
+    
+    footer::after {
+        right: 10%;
+    }
+    
+    footer p {
+        font-size: 1rem;
+    }
+}
+
